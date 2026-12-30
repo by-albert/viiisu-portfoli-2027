@@ -1,16 +1,22 @@
-import './App.css'
+
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home/Home";
-
+import ProjectDetail from "./pages/ProjectDetail/ProjectDetail";
 
 function App() {
-
   return (
-    <div className="App">
-      <Home />
-    </div>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
 
+        <Route
+          path="/project/:id"
+          element={<ProjectDetail />}
+        />
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;

@@ -8,6 +8,10 @@ const navigation = [
     href: "#about",
   },
   {
+    label: "Archive",
+    href: "#archive",
+  },
+  {
     label: "Contact",
     href: "#contact",
   },

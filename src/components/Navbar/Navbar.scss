@@ -1,15 +1,15 @@
 .navbar {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
-  z-index: 100;
+  z-index: 1000;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
 
   width: 100%;
-  padding: 18px 24px;
+  padding: 18px 4vw;
 
   color: #ffffff;
   font-family: Arial, sans-serif;
@@ -63,6 +63,21 @@
     letter-spacing: 0.5px;
   }
 }
+
+// LOGO
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+
+  img {
+    display: block;
+    width: 70px;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
 
 @media (max-width: 650px) {
   .navbar {
