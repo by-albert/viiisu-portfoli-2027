@@ -1,0 +1,133 @@
+
+$bg-dark: #111;
+$bg-light: #e9e7e2;
+$text-light: #f3f1ed;
+$text-muted: #888;
+
+.home {
+  width: 100%;
+  background: $bg-dark;
+  color: $text-light;
+  font-family: Arial, Helvetica, sans-serif;
+
+  // HERO
+  &__hero {
+    position: relative;
+    min-height: 100svh;
+    padding: 150px 7vw 50px;
+
+    display: flex;
+    align-items: center;
+
+    background: radial-gradient(
+      ellipse at 70% 40%,
+      #303030,
+      #1c1c1c 35%,
+      $bg-dark 75%
+    );
+  }
+
+  &__content {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  &__eyebrow,
+  &__index,
+  &__bottom p,
+  &__discover,
+  &__work > span,
+  &__about > span,
+  &__contact > span {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+
+  &__eyebrow {
+    display: block;
+    margin-bottom: 45px;
+    color: #999;
+  }
+
+  h1 {
+    font-size: clamp(70px, 12vw, 170px);
+    font-weight: 400;
+    line-height: 0.88;
+    letter-spacing: -0.09em;
+
+    span {
+      color: #777;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-top: 65px;
+
+    p {
+      color: #999;
+      line-height: 1.8;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  &__discover {
+    color: $text-light;
+    text-decoration: none;
+    transition: opacity 0.25s;
+
+    span {
+      margin-left: 12px;
+      font-size: 17px;
+    }
+
+    &:hover {
+      opacity: 0.6;
+    }
+  }
+
+  &__index {
+    position: absolute;
+    bottom: 30px;
+    right: 7vw;
+    color: #777;
+  }
+
+  // SECTIONS
+  &__work,
+  &__about,
+  &__contact {
+    min-height: 75vh;
+    padding: 120px 7vw;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    border-top: 1px solid #333;
+
+    > span {
+      margin-bottom: 45px;
+      color: $text-muted;
+    }
+
+    h2 {
+      font-size: clamp(55px, 9vw, 120px);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: -0.07em;
+    }
+  }
+
+  &__about {
+    background: #191919;
+  }
+
+  &__contact {
+    background: $bg-light;
+    color: #171717;
+  }
+}
