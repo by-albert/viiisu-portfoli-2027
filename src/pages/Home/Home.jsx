@@ -1,20 +1,18 @@
-import "./Home.scss";
-
 import Welcome from "../../components/Welcome/Welcome";
-
-import ProjectGrid from "../../components/ProjectGrid/ProjectGrid";
-
+import Galleries from "../../components/Galleries/Galleries";
 import Footer from "../../components/Footer/Footer";
 
+import "./Home.scss";
 
 function Home() {
   return (
     <>
-      <main className="home" id="home">
+      <main className="home">
         <Welcome />
-        {/* <ProjectGrid /> */}
-        <Footer />
+        <Galleries />
       </main>
+
+      <Footer />
     </>
   );
 }

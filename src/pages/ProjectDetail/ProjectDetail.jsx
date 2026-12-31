@@ -6,25 +6,26 @@ import "./ProjectDetail.scss";
 function ProjectDetail() {
   const { id } = useParams();
 
-  // Buscamos el proyecto seleccionado
-  const project = projects.find(
-    (item) => item.id === id
-  );
+  // Buscamos el proyecto mediante su identificador.
+  const project = projects.find((item) => item.id === id);
 
-  // Si no existe el proyecto
+  // Si el proyecto no existe.
   if (!project) {
     return (
-      <section className="project-detail">
+      <main className="project-detail">
         <h1>Project not found</h1>
-        <Link to="/">Back to home</Link>
-      </section>
+        <Link to="/">Back to projects</Link>
+      </main>
     );
   }
 
   return (
     <main className="project-detail">
       <header className="project-detail__header">
-        <span>{project.category} / {project.subcategory}</span>
+        <span>
+          {project.category} / {project.subcategory}
+        </span>
+
         <h1>{project.title}</h1>
       </header>
 
@@ -32,21 +33,30 @@ function ProjectDetail() {
         ← Back to projects
       </Link>
 
-      <section className="project-detail__gallery">
-        {project.images.map((image, index) => (
-          <figure
-            className="project-detail__image"
-            key={`${project.id}-${index}`}
-          >
-            <img
-              src={image}
-              alt={`${project.title} photography ${index + 1}`}
-              loading="lazy"
-            />
-          </figure>
-        ))}
-      </section>
-
+      {project.images?.length > 0 ? (
+        <section className="project-detail__gallery">
+          {project.images.map((image, index) => (
+            <figure
+              className="project-detail__image"
+              key={`${project.id}-${index}`}
+            >
+              <img
+                src={image}
+                alt={`${project.title} photography ${index + 1}`}
+                loading="lazy"
+                onError={(event) => {
+                  console.error("No se pudo cargar la imagen:", image);
+                  event.currentTarget.style.display = "none";
+                }}
+              />
+            </figure>
+          ))}
+        </section>
+      ) : (
+        <p className="project-detail__empty">
+          No photographs available for this project.
+        </p>
+      )}
     </main>
   );
 }

@@ -1,12 +1,13 @@
 
+import { Link } from "react-router-dom";
+
 function ProjectCard({ project }) {
   return (
     <article
       className={`project-grid__item project-grid__item--${project.size}`}
-      key={project.id}
     >
-      <a
-        href={`/project/${project.id}`}
+      <Link
+        to={`/project/${project.id}`}
         className="project-grid__link"
       >
         <img
@@ -19,7 +20,7 @@ function ProjectCard({ project }) {
           <span>{project.category}</span>
           <h2>{project.title}</h2>
         </div>
-      </a>
+      </Link>
     </article>
   );
 }
