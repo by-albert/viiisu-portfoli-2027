@@ -12,9 +12,9 @@ function Home() {
     <>
       <main className="home" id="home">
         <Welcome />
-        <ProjectGrid />
+        {/* <ProjectGrid /> */}
+        <Footer />
       </main>
-      <Footer />
     </>
   );
 }
