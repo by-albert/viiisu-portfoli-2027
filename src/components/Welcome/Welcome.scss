@@ -18,26 +18,26 @@
 
   // Nombre VIIISU
   &__word {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-  color: #fff;
-  font-style: italic;
-  font-size: clamp(5rem, 18vw, 18rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.1em;
+    color: #fff;
+    font-style: italic;
+    font-size: clamp(5rem, 18vw, 18rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.1em;
 
-  white-space: nowrap;
-  margin: 0;
+    white-space: nowrap;
+    margin: 0;
 
-  // Centrado absoluto respecto a la pantalla.
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
+    // Posición fija del nombre.
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
 
   // Estructura de las letras i
   &__i {
@@ -53,7 +53,7 @@
     display: block;
   }
 
-  // Punto de las i
+  // Puntos vectoriales SVG
   &__dot {
     position: absolute;
 
@@ -64,12 +64,14 @@
     width: 0.12em;
     height: 0.12em;
 
-    border-radius: 50%;
-    background: #fff;
+    display: block;
+    overflow: visible;
 
     opacity: 1;
 
-    transform-origin: center center;
+    transform-origin: 50% 50%;
+    transform-box: fill-box;
+
     will-change: transform;
   }
 
@@ -89,7 +91,8 @@
     align-items: center;
     gap: 10px;
 
-    color: #fff;
+    color: black;
+
     font-size: 10px;
     letter-spacing: 0.2em;
 
@@ -99,6 +102,7 @@
   &__arrow {
     font-size: 20px;
     animation: welcomeArrow 1.5s ease-in-out infinite;
+    color: black;
   }
 
   // Responsive

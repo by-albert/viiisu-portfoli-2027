@@ -12,101 +12,87 @@ function Welcome() {
   const wordRef = useRef(null);
   const hintRef = useRef(null);
 
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      // Todas las letras del nombre.
-      const letters = Array.from(wordRef.current.children);
+  
+useLayoutEffect(() => {
+  const ctx = gsap.context(() => {
+    // Seleccionamos los puntos de las tres i.
+    const dots = wordRef.current.querySelectorAll(".welcome__dot");
 
-      // Segunda i: i(i)i.
-      const focusLetter = letters[2];
-      const dots = wordRef.current.querySelectorAll(".welcome__dot");
-      const focusDot = dots[1];
+    // Segunda i: punto central.
+    const focusDot = dots[1];
 
-      const focusStem = focusLetter.querySelector(".welcome__stem");
+    if (!focusDot) return;
 
-      // Estado inicial: nombre y texto completamente visibles.
-      gsap.set(letters, { opacity: 1 });
-      gsap.set(focusDot, {
-        opacity: 1,
-        scale: 1,
-        transformOrigin: "center center",
-      });
-      gsap.set(focusStem, { opacity: 1 });
-      gsap.set(hintRef.current, { opacity: 1 });
+    // Medimos el punto antes de iniciar cualquier transformación.
+    const rect = focusDot.getBoundingClientRect();
 
-      // Animación controlada por el scroll.
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: () => `+=${window.innerHeight * 0.5}`,
-          scrub: 0.7,
-          pin: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      });
+    if (!rect.width || !rect.height) return;
 
-      // 1. El punto de la segunda i aumenta de tamaño.
-      timeline.to(
-        focusDot,
-        {
-          scale: () => {
-            const rect = focusDot.getBoundingClientRect();
+    // Calculamos la escala necesaria para cubrir toda la pantalla.
+    const targetScale =
+      (Math.hypot(window.innerWidth, window.innerHeight) * 2) /
+      Math.max(rect.width, rect.height);
 
-            return (
-              (Math.hypot(window.innerWidth, window.innerHeight) * 2) /
-              Math.max(rect.width, rect.height)
-            );
-          },
-          ease: "none",
-          duration: 1,
-        },
-        0
-      );
+    // Estado inicial del punto protagonista.
+    gsap.set(focusDot, {
+      scale: 1,
+      opacity: 1,
+      transformOrigin: "50% 50%",
+      force3D: false,
+    });
 
-      // 2. Desaparecen las demás letras.
-      timeline.to(
-        letters.filter((letter) => letter !== focusLetter),
-        {
-          opacity: 0,
-          ease: "none",
-          duration: 0.3,
-        },
-        0.45
-      );
+    // Estado inicial del indicador.
+    gsap.set(hintRef.current, {
+      opacity: 1,
+    });
 
-      // 3. Desaparece el palo de la segunda i.
-      timeline.to(
-        focusStem,
-        {
-          opacity: 0,
-          ease: "none",
-          duration: 0.2,
-        },
-        0.45
-      );
+    // Animación controlada por el scroll.
+    const timeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: "top top",
+        end: () => `+=${window.innerHeight * 0.5}`,
+        scrub: 0.7,
+        pin: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+      },
+    });
 
-      // 4. Desaparece el indicador de scroll.
-      timeline.to(
-        hintRef.current,
-        {
-          opacity: 0,
-          ease: "none",
-          duration: 0.15,
-        },
-        0
-      );
+    // 1. Zoom del punto de la segunda i.
+    timeline.to(
+      focusDot,
+      {
+        scale: targetScale,
+        ease: "none",
+        duration: 1,
+        force3D: false,
+      },
+      0
+    );
 
-    }, sectionRef);
+    // 2. Desaparición del indicador de scroll.
+    timeline.to(
+      hintRef.current,
+      {
+        opacity: 0,
+        ease: "none",
+        duration: 0.15,
+      },
+      0
+    );
 
-    return () => ctx.revert();
-  }, []);
+  }, sectionRef);
+
+  return () => ctx.revert();
+}, []);
+
 
   return (
     <section className="welcome" ref={sectionRef}>
       <div className="welcome__stage">
 
+        {/* Nombre VIIISU */}
         <div
           className="welcome__word"
           ref={wordRef}
@@ -116,19 +102,43 @@ function Welcome() {
 
           {/* Primera i */}
           <span className="welcome__i">
-            <span className="welcome__dot" />
+            <svg
+              className="welcome__dot"
+              viewBox="0 0 100 100"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <circle cx="50" cy="50" r="50" fill="#fff" />
+            </svg>
+
             <span className="welcome__stem">ı</span>
           </span>
 
           {/* Segunda i: punto protagonista */}
           <span className="welcome__i welcome__i--focus">
-            <span className="welcome__dot" />
+            <svg
+              className="welcome__dot"
+              viewBox="0 0 100 100"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <circle cx="50" cy="50" r="50" fill="#fff" />
+            </svg>
+
             <span className="welcome__stem">ı</span>
           </span>
 
           {/* Tercera i */}
           <span className="welcome__i">
-            <span className="welcome__dot" />
+            <svg
+              className="welcome__dot"
+              viewBox="0 0 100 100"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <circle cx="50" cy="50" r="50" fill="#fff" />
+            </svg>
+
             <span className="welcome__stem">ı</span>
           </span>
 
@@ -137,7 +147,10 @@ function Welcome() {
         </div>
 
         {/* Indicador de scroll */}
-        <div className="welcome__hint" ref={hintRef}>
+        <div
+          className="welcome__hint"
+          ref={hintRef}
+        >
           <span>SCROLL TO EXPLORE</span>
           <span className="welcome__arrow">↓</span>
         </div>
