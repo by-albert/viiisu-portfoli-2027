@@ -1,6 +1,7 @@
 import navigation from "../../data/navigation";
 import "./Navbar.scss";
 
+
 import logo from "../../assets/images/logo/isotipo v negro.png";
 
 function Navbar() {

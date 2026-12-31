@@ -1,19 +1,16 @@
+
 const navigation = [
   {
     label: "Work",
-    href: "#work",
+    href: "/",
   },
   {
-    label: "About",
-    href: "#about",
+    label: "About Me",
+    href: "/about",
   },
   {
     label: "Archive",
-    href: "#archive",
-  },
-  {
-    label: "Contact",
-    href: "#contact",
+    href: "/archive",
   },
 ];
 

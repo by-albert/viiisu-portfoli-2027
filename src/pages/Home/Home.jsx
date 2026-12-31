@@ -1,20 +1,21 @@
-
-import Navbar from "../../components/navbar/Navbar";
-// import ProjectGrid from "../../components/ProjectGrid/ProjectGrid";
-
 import "./Home.scss";
+
+import Welcome from "../../components/Welcome/Welcome";
+
+import ProjectGrid from "../../components/ProjectGrid/ProjectGrid";
+
+import Footer from "../../components/Footer/Footer";
+
 
 function Home() {
   return (
-    <main className="home" id="home">   
-      <Navbar />
-
-      {/* Aqui irà fotos destacadas para el fondo de pantalla */}
-
-
-      {/* Esto va fuera de aquí */}
-      {/* <ProjectGrid /> */}
-    </main>
+    <>
+      <main className="home" id="home">
+        <Welcome />
+        <ProjectGrid />
+      </main>
+      <Footer />
+    </>
   );
 }
 
