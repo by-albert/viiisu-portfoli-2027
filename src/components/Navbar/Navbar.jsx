@@ -8,7 +8,7 @@ function Navbar() {
   return (
     <header className="navbar">
 
-    <a href="#home" className="navbar__logo">
+    <a href="/#home" className="navbar__logo">
         <img src={logo} alt="viiisu logo" />
     </a>
 

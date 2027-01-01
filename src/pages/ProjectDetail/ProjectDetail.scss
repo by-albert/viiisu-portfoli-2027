@@ -8,6 +8,7 @@
   background: #fff;
   color: #111;
 
+  // HEADER
   &__header {
     margin-bottom: 35px;
 
@@ -21,31 +22,141 @@
       margin-top: 15px;
       font-size: clamp(40px, 7vw, 90px);
       font-weight: 500;
+      letter-spacing: -0.05em;
     }
   }
 
+  // FLOATING BACK BUTTON
   &__back {
-    display: inline-block;
-    margin-bottom: 40px;
-    color: inherit;
+    position: fixed;
+    right: 5%;
+    bottom: 35px;
+    z-index: 100;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 14px 22px;
+
+    border: 1px solid rgba(17, 17, 17, 0.25);
+    border-radius: 50px;
+
+    background: #fff;
+    color: #111;
+
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
     text-decoration: none;
-    font-size: 13px;
+
+    transition:
+      background 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease,
+      transform 0.3s ease;
 
     &:hover {
-      opacity: 0.6;
+      background: #111;
+      color: #fff;
+      border-color: #111;
+      transform: translateY(-3px);
+    }
+
+    &:hover .project-detail__back-arrow {
+      transform: translateX(-4px);
     }
   }
 
-  &__gallery {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  &__back-arrow {
+    display: inline-block;
+    font-size: 16px;
+    transition: transform 0.3s ease;
+  }
 
-  max-width: 1100px;
-  margin: 0 auto;
-}
+  // GALLERY - ASYMMETRIC EDITORIAL GRID
+  &__gallery {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: (85px, auto);
+    grid-auto-flow: dense;
+    gap: 14px;
+
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
 
   &__image {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  // DIFFERENT IMAGE SIZES
+  &__image:nth-child(10n + 1) {
+    grid-column: span 3;
+    grid-row: span 5;
+  }
+
+  &__image:nth-child(10n + 2) {
+    grid-column: span 3;
+    grid-row: span 3;
+  }
+
+  &__image:nth-child(10n + 3) {
+    grid-column: span 2;
+    grid-row: span 3;
+  }
+
+  &__image:nth-child(10n + 4) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  &__image:nth-child(10n + 5) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  &__image:nth-child(10n + 6) {
+    grid-column: span 4;
+    grid-row: span 4;
+  }
+
+  &__image:nth-child(10n + 7) {
+    grid-column: span 2;
+    grid-row: span 3;
+  }
+
+  &__image:nth-child(10n + 8) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  &__image:nth-child(10n + 9) {
+    grid-column: span 2;
+    grid-row: span 3;
+  }
+
+  &__image:nth-child(10n + 10) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  &__image {
+    width: 100%;
     margin: 0;
     overflow: hidden;
 
@@ -62,10 +173,78 @@
   }
 }
 
+// RESPONSIVE - TABLET
 @media (max-width: 768px) {
   .project-detail {
+    padding: 100px 5% 70px;
+
     &__gallery {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    &__back {
+      right: 5%;
+      bottom: 20px;
+      padding: 12px 18px;
+      font-size: 10px;
+    }
+  }
+}
+
+// RESPONSIVE - MOBILE
+// TABLET
+@media (max-width: 768px) {
+  .project-detail {
+    padding: 100px 5% 70px;
+
+    &__gallery {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 65px;
+      gap: 10px;
+    }
+
+    &__image:nth-child(10n + 1) {
+      grid-column: span 2;
+      grid-row: span 4;
+    }
+
+    &__image:nth-child(10n + 2) {
+      grid-column: span 2;
+      grid-row: span 3;
+    }
+
+    &__image:nth-child(n + 3) {
+      grid-column: span 2;
+      grid-row: span 3;
+    }
+
+    &__back {
+      right: 5%;
+      bottom: 20px;
+      padding: 12px 18px;
+      font-size: 10px;
+    }
+  }
+}
+
+// MOBILE
+@media (max-width: 480px) {
+  .project-detail {
+    &__gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 65px;
+      gap: 8px;
+    }
+
+    &__image {
+      grid-column: span 1 !important;
+      grid-row: span 3 !important;
+    }
+
+    &__image:nth-child(5n + 1) {
+      grid-column: span 2 !important;
+      grid-row: span 4 !important;
     }
   }
 }

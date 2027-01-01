@@ -11,6 +11,9 @@
   width: 100%;
   padding: 18px 4vw;
 
+  // Fondo negro
+  background: rgb(0, 0, 0);
+
   color: #ffffff;
   font-family: Arial, sans-serif;
 
@@ -34,7 +37,7 @@
     gap: 8px;
 
     color: inherit;
-    background-color: black;
+    background: transparent;
     text-decoration: none;
     font-size: 15px;
     font-weight: 600;
@@ -49,7 +52,6 @@
   &__indicator {
     width: 11px;
     height: 11px;
-
     border: 2px solid currentColor;
     border-radius: 50%;
   }
@@ -57,13 +59,7 @@
   &__link--active &__indicator {
     background-color: currentColor;
   }
-
-  &__info {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-  }
-}
+} 
 
 // LOGO
 .navbar__logo {

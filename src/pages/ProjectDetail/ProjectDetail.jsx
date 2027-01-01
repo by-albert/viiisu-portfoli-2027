@@ -1,10 +1,20 @@
 
-import { useParams, Link } from "react-router-dom";
+import { useEffect } from "react";
+import { useParams } from "react-router-dom";
 import projects from "../../data/projects";
 import "./ProjectDetail.scss";
 
 function ProjectDetail() {
   const { id } = useParams();
+
+  // Cada vez que entramos en un proyecto, volvemos arriba.
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+  }, [id]);
 
   // Buscamos el proyecto mediante su identificador.
   const project = projects.find((item) => item.id === id);
@@ -14,7 +24,10 @@ function ProjectDetail() {
     return (
       <main className="project-detail">
         <h1>Project not found</h1>
-        <Link to="/">Back to projects</Link>
+
+        <a href="/#galleries" className="project-detail__back">
+          <span>←</span> Back to projects
+        </a>
       </main>
     );
   }
@@ -29,9 +42,14 @@ function ProjectDetail() {
         <h1>{project.title}</h1>
       </header>
 
-      <Link to="/" className="project-detail__back">
-        ← Back to projects
-      </Link>
+      <a
+        href="/#galleries"
+        className="project-detail__back"
+        aria-label="Back to projects"
+      >
+        <span className="project-detail__back-arrow">←</span>
+        <span>Back to projects</span>
+      </a>
 
       {project.images?.length > 0 ? (
         <section className="project-detail__gallery">
